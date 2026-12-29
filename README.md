@@ -1,7 +1,7 @@
 # intro-ai — лабораторные работы
 
 Выполненные лабораторные работы по курсу «Введение в искусственный интеллект» (intro-ai).
-Репозиторий: <https://github.com/andreyilych/zachet>
+Репозиторий: <https://github.com/andreyilych/intro-ai>
 
 Все задания с официальных страниц курса:
 <https://fedyaevys.ru/intro-ai/>
@@ -21,7 +21,7 @@
 ## Структура проекта
 
 ```
-zachet/
+intro-ai/
 ├── common/                 # общий клиент для обращения к OpenCode LLM
 │   └── ai_client.py
 ├── data/
