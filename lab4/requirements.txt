@@ -1,0 +1,7 @@
+# Лабораторная №4: используются только стандартная библиотека Python
+# и локально установленный OpenCode CLI (`opencode run`).
+# Для повторного выполнения ноутбука:
+ipykernel
+nbformat
+nbconvert
+jupyter

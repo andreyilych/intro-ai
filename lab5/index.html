@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Интеллектуальный помощник — Lab 5</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="app-header">
+      <div class="brand">
+        <div class="brand-logo">AI</div>
+        <div>
+          <h1>Интеллектуальный помощник</h1>
+          <p class="subtitle">Лабораторная №5 · LLM через OpenCode</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <span id="statusBadge" class="status status-checking" title="Состояние сервера">
+          <span class="status-dot"></span>
+          <span id="statusText">Проверка…</span>
+        </span>
+        <button id="clearBtn" class="btn btn-ghost" type="button" title="Очистить историю чата">
+          Очистить
+        </button>
+      </div>
+    </header>
+
+    <main id="chat" class="chat" aria-live="polite">
+      <div class="welcome" id="welcome">
+        <div class="welcome-icon">💬</div>
+        <h2>Здравствуйте!</h2>
+        <p>Задайте вопрос — сервер отправит его в модель и вернёт ответ сюда.</p>
+        <div class="suggestions">
+          <button class="suggestion" type="button" data-question="Объясни простыми словами, что такое большая языковая модель.">
+            Что такое LLM?
+          </button>
+          <button class="suggestion" type="button" data-question="Приведи три идеи небольшого учебного проекта на Python.">
+            Идеи проектов на Python
+          </button>
+          <button class="suggestion" type="button" data-question="Чем отличаются HTTP-методы GET и POST?">
+            GET и POST
+          </button>
+        </div>
+      </div>
+    </main>
+
+    <section class="composer-wrap">
+      <details class="settings" id="settings">
+        <summary>Настройки модели</summary>
+        <div class="settings-grid">
+          <label class="setting">
+            <span class="setting-label">
+              Температура
+              <output id="temperatureValue" for="temperature">0.7</output>
+            </span>
+            <input id="temperature" type="range" min="0" max="1.5" step="0.1" value="0.7" />
+            <span class="setting-hint">Ниже — точнее и строже, выше — свободнее и креативнее.</span>
+          </label>
+          <label class="setting">
+            <span class="setting-label">
+              Максимальная длина ответа
+              <output id="maxLengthValue" for="maxLength">800</output>
+            </span>
+            <input id="maxLength" type="range" min="100" max="4000" step="50" value="800" />
+            <span class="setting-hint">Символов. Сервер попросит модель уложиться и обрежет лишнее.</span>
+          </label>
+        </div>
+        <p class="settings-note">
+          CLI OpenCode не принимает temperature/max_tokens напрямую: температура
+          передаётся инструкцией в системном промпте, а длина ограничивается
+          запросом к модели и обрезкой ответа на сервере.
+        </p>
+      </details>
+
+      <form id="chatForm" class="composer" autocomplete="off">
+        <textarea
+          id="messageInput"
+          class="composer-input"
+          rows="1"
+          maxlength="4000"
+          placeholder="Введите вопрос… (Enter — отправить, Shift+Enter — новая строка)"
+          aria-label="Текст вопроса"
+        ></textarea>
+        <button id="sendBtn" class="btn btn-primary" type="submit">
+          <span class="btn-label">Отправить</span>
+          <span class="spinner" aria-hidden="true"></span>
+        </button>
+      </form>
+      <p id="errorBox" class="error-box" role="alert" hidden></p>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

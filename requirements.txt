@@ -1,0 +1,25 @@
+# Общие требования для всех лабораторных работ
+# Python 3.10+
+
+# --- Лабораторные 1–3 (ML, ноутбуки) ---
+numpy
+pandas
+matplotlib
+seaborn
+scikit-learn
+jupyter
+nbformat
+nbconvert
+ipykernel
+
+# --- Лабораторные 4–6 (веб, LLM) ---
+requests
+flask
+flask-sqlalchemy
+python-dotenv
+
+# --- Лабораторная 7 (VK-бот) ---
+vk-api
+
+# Примечание: для обращения к LLM используется установленный локально
+# OpenCode CLI (`opencode run`), отдельный Python-пакет не требуется.

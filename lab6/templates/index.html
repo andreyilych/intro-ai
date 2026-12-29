@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Чат с языковой моделью через OpenCode (лабораторная работа №6)">
+    <title>AI Чат — Лабораторная №6</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%234f46e5'/%3E%3Cpath d='M9 11.5A2.5 2.5 0 0 1 11.5 9h9A2.5 2.5 0 0 1 23 11.5v5a2.5 2.5 0 0 1-2.5 2.5H15l-4 3.5V19h-.5A1.5 1.5 0 0 1 9 17.5z' fill='white'/%3E%3C/svg%3E">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="app-shell">
+        <div class="chat-container">
+            <header class="chat-header">
+                <div class="brand">
+                    <div class="brand-logo" aria-hidden="true">
+                        <svg viewBox="0 0 48 48" width="40" height="40" role="img" aria-label="Логотип AI Чат">
+                            <defs>
+                                <linearGradient id="logo-grad" x1="0" y1="0" x2="1" y2="1">
+                                    <stop offset="0%" stop-color="#6366f1"/>
+                                    <stop offset="100%" stop-color="#0ea5e9"/>
+                                </linearGradient>
+                            </defs>
+                            <rect x="2" y="2" width="44" height="44" rx="13" fill="url(#logo-grad)"/>
+                            <path d="M14 18.5A4.5 4.5 0 0 1 18.5 14h11a4.5 4.5 0 0 1 4.5 4.5v6a4.5 4.5 0 0 1-4.5 4.5H24l-6 5v-5h-.5A4.5 4.5 0 0 1 13 24.5v-6z" fill="#ffffff" opacity="0.95"/>
+                            <circle cx="19" cy="21.5" r="2" fill="#4f46e5"/>
+                            <circle cx="24" cy="21.5" r="2" fill="#4f46e5"/>
+                            <circle cx="29" cy="21.5" r="2" fill="#4f46e5"/>
+                        </svg>
+                    </div>
+                    <div class="brand-text">
+                        <h1>AI Чат</h1>
+                        <p class="subtitle">
+                            <span class="status-dot" aria-hidden="true"></span>
+                            Модель: <code id="model-name">{{ model_name }}</code>
+                        </p>
+                    </div>
+                </div>
+                <button type="button" id="clear-btn" class="btn-clear" title="Очистить историю чата">
+                    <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+                        <path d="M9 3h6l1 2h4v2H4V5h4l1-2zm-3 6h12l-1 12H7L6 9zm4 2v8h2v-8h-2zm4 0v8h2v-8h-2z" fill="currentColor"/>
+                    </svg>
+                    <span>Очистить</span>
+                </button>
+            </header>
+
+            <main id="chat-box" class="chat-box" role="log" aria-live="polite" aria-label="История чата"></main>
+
+            <div id="error-banner" class="error-banner" role="alert" hidden></div>
+
+            <form id="chat-form" class="chat-form" autocomplete="off">
+                <label for="user-input" class="sr-only">Ваше сообщение</label>
+                <textarea
+                    id="user-input"
+                    name="message"
+                    rows="1"
+                    maxlength="4000"
+                    placeholder="Напишите сообщение…"
+                    aria-describedby="chat-hint"
+                ></textarea>
+                <button type="submit" id="send-btn" class="btn-send" aria-label="Отправить сообщение">
+                    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+                        <path d="M3.4 20.4l17.45-7.48a1 1 0 0 0 0-1.84L3.4 3.6a.99.99 0 0 0-1.39.91L2 9.12c0 .5.37.93.87.99L17 12 2.87 13.88c-.5.07-.87.5-.87 1l.01 4.61c0 .71.73 1.2 1.39.91z" fill="currentColor"/>
+                    </svg>
+                </button>
+            </form>
+            <p id="chat-hint" class="chat-hint">Enter — отправить, Shift + Enter — новая строка</p>
+        </div>
+    </div>
+
+    <!-- Модальное окно подтверждения очистки истории -->
+    <div id="confirm-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+        <div class="modal-backdrop" data-close-modal></div>
+        <div class="modal-content">
+            <h2 id="modal-title">Очистить историю чата?</h2>
+            <p>Все сохранённые сообщения будут удалены из базы данных без возможности восстановления.</p>
+            <div class="modal-actions">
+                <button type="button" id="cancel-clear" class="btn-secondary">Отмена</button>
+                <button type="button" id="confirm-clear" class="btn-danger">Удалить всё</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Начальная история чата из БД (безопасно сериализована Jinja) -->
+    <script id="initial-history" type="application/json">{{ history_data|tojson }}</script>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
