@@ -207,6 +207,24 @@ class TestVKLongPollEvents(unittest.TestCase):
         }
         self.assertEqual(self.bot.process_event(event), "Ок")
 
+    def test_process_message_new_enum_event(self):
+        # VkBotLongPoll возвращает тип события как enum VkBotEventType
+        enum_type = SimpleNamespace(value="message_new")
+        event = SimpleNamespace(
+            type=enum_type,
+            object={
+                "message": {
+                    "peer_id": 12,
+                    "from_id": 12,
+                    "text": "Привет",
+                    "out": 0,
+                },
+                "client_info": {"keyboard": False},
+            },
+        )
+        self.assertEqual(self.bot.process_event(event), "Ок")
+        self.assertEqual(len(self.vk.messages.sent), 1)
+
     def test_other_events_are_ignored(self):
         event = SimpleNamespace(type="message_typing_state", object={})
         self.assertIsNone(self.bot.process_event(event))

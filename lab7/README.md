@@ -138,7 +138,7 @@ jupyter nbconvert --to notebook --execute --inplace lab7_vk_bot.ipynb
 
 | Telegram-бот (`python-telegram-bot`) | VK-бот (эта работа, `vk_api`) |
 |---|---|
-| Асинхронные обработчики `CommandHandler` / `MessageHandler` | Синхронный цикл `VkLongPoll.listen()`, события `message_new` |
+| Асинхронные обработчики `CommandHandler` / `MessageHandler` | Синхронный цикл `VkBotLongPoll.listen()`, события `message_new` |
 | Токен от `@BotFather` (`TELEGRAM_BOT_TOKEN`) | Токен сообщества VK с правами `messages` (`VK_GROUP_TOKEN`) + `VK_GROUP_ID` |
 | Ответ через `update.message.reply_text(...)` | Метод `messages.send(peer_id=..., message=..., random_id=...)` |
 | История в `context.chat_data` | `dict` в памяти по `peer_id` (личный чат: `peer_id == user_id`) |
@@ -150,7 +150,11 @@ jupyter nbconvert --to notebook --execute --inplace lab7_vk_bot.ipynb
 ## Ограничения
 
 - История диалога хранится в оперативной памяти и теряется при перезапуске бота.
-- VK Long Poll требует, чтобы у сообщества был включён Long Poll API и событие
+- VK Bots Long Poll требует, чтобы у сообщества был включён Long Poll API и событие
   `message_new`; для ответов в беседах нужно отдельно разрешить бота в чате.
+- Для токена сообщества используется `vk_api.bot_longpoll.VkBotLongPoll`
+  (метод `groups.getLongPollServer`) и обязательный `VK_GROUP_ID`:
+  `VkLongPoll` с методом `messages.getLongPollServer` предназначен для
+  пользовательского токена и с токеном сообщества возвращает ошибку [5].
 - Скорость ответа зависит от CLI `opencode` (таймаут по умолчанию 180 с,
   настраивается переменной `OPENCODE_TIMEOUT`).

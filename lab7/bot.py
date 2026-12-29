@@ -317,8 +317,10 @@ class VKBot:
         event_type = getattr(event, "type", None)
         if event_type is None and isinstance(event, dict):
             event_type = event.get("type")
-        if event_type != "message_new":
-            logger.debug("Пропущено событие типа %s", event_type)
+        # VkBotLongPoll возвращает enum VkBotEventType — сравниваем по значению.
+        event_type_value = getattr(event_type, "value", event_type)
+        if event_type_value != "message_new":
+            logger.debug("Пропущено событие типа %s", event_type_value)
             return None
 
         event_object = getattr(event, "object", None)
@@ -341,14 +343,24 @@ def create_vk_api(token: str):
 
 def run_longpoll(bot: VKBot, vk_session, group_id: Optional[str] = None) -> None:
     """
-    Запускает бесконечный цикл приёма событий VK Long Poll.
+    Запускает бесконечный цикл приёма событий Bots Long Poll (сообщество VK).
+
+    Для токена сообщества используется именно VkBotLongPoll: он вызывает
+    groups.getLongPollServer, тогда как VkLongPoll (messages.getLongPollServer)
+    предназначен для пользовательского токена и с токеном сообщества
+    возвращает ошибку авторизации.
 
     Ошибки сети/обработки логируются, цикл продолжает работу.
     """
-    from vk_api.longpoll import VkLongPoll
+    from vk_api.bot_longpoll import VkBotLongPoll
 
-    longpoll = VkLongPoll(vk_session, group_id=int(group_id) if group_id else None)
-    logger.info("VK-бот запущен и ожидает сообщения (Long Poll)...")
+    if not group_id:
+        raise ConfigError(
+            "Для Bots Long Poll необходим VK_GROUP_ID — укажите ID сообщества в .env."
+        )
+
+    longpoll = VkBotLongPoll(vk_session, group_id=int(group_id))
+    logger.info("VK-бот запущен и ожидает сообщения (Bots Long Poll)...")
 
     for event in longpoll.listen():
         try:
